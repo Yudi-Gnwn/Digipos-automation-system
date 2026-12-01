@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ title or 'Digipos' }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><div id="layout"><aside class="sidebar"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">D</span><span>Digipos<small>Manajemen penjualan</small></span></a><div class="nav-caption">RUANG KERJA</div><nav class="nav flex-column gap-1">
+{% for endpoint, label, symbol in [('dashboard','Dashboard','▦'),('kasir','Kasir','＋'),('produk','Produk','▣'),('kategori','Kategori','◇'),('transaksi','Riwayat Transaksi','≡'),('backup','Backup Database','▤')] %}
+<a class="nav-link {{ 'active' if request.endpoint.startswith(endpoint) else '' }}" href="{{ url_for(endpoint) }}"><span class="nav-symbol">{{ symbol }}</span>{{ label }}</a>{% endfor %}</nav><div class="sidebar-foot">Digipos / Sistem lokal</div></aside>
+<main><header class="topbar"><span>Ruang kerja / Penjualan</span><span class="local-pill">● Lokal</span></header><div class="container-fluid content-wrap">{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">{{ message }}<button type="button" class="btn-close" aria-label="Tutup" data-bs-dismiss="alert"></button></div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</div></main></div>
+<script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script><script src="{{ url_for('static', filename='js/script.js') }}"></script>{% block scripts %}{% endblock %}</body></html>
