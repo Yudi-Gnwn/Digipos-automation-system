@@ -1,6 +1,7 @@
 # Digipos
 
-Aplikasi Point of Sale (POS) lokal berbasis **Python Flask** dan **SQLite**.
+### Praktikum Automation System
+Aplikasi Point of Sale (POS) lokal berbasis Python Flask dan SQLite.
 
 ## Tech Stack
 - **Backend:** Python, Flask, SQLite (`sqlite3` tanpa ORM), `openpyxl`
